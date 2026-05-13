@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>COTY 2026 | Remnant Fire Embassy</title>
+    
+    <!-- Core Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --accent: #ff3c00; --bg: #060606; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: #fff; overflow-x: hidden; }
+        
+        .pattern-text {
+            background: linear-gradient(45deg, #fff 30%, #ff3c00 50%, #fff 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .glass-ui {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2rem;
+        }
+
+        /* Timeline Connector */
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 60, 0, 0.5), transparent);
+        }
+
+        @media (min-width: 768px) {
+            .timeline-line { left: 50%; }
+        }
+
+        .event-card {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .event-dot {
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            position: absolute;
+            left: 14.5px;
+            top: 2.5rem;
+            box-shadow: 0 0 15px var(--accent);
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .event-dot { left: calc(50% - 6px); }
+        }
+
+        .btn-sm {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            border-radius: 0.75rem;
+            text-transform: uppercase;
+        }
+        .btn-primary { background: var(--accent); color: white; }
+        .hero-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation (Synced) -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[100] py-8 bg-black/50 backdrop-blur-md">
+        <div class="hero-container flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.jpg" class="w-10 h-10 object-cover rounded-full" alt="Logo">
+                <span class="font-extrabold text-sm tracking-widest uppercase">Remnant Fire</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <a href="index.html" class="text-white/50 hover:text-white transition">Home</a>
+                <a href="sermons.html" class="text-white/50 hover:text-white transition">Sermons</a>
+                <a href="announcement.html" class="text-white/50 hover:text-white transition">News</a>
+                <a href="coty.html" class="text-white">COTY</a>
+                <a href="contact.html" class="text-white/50 hover:text-white transition">Contact</a>
+                <a href="donate.html" class="btn-sm btn-primary">Donate</a>
+            </div>
+            <button class="lg:hidden" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-[#060606] z-[200] hidden flex-col items-center justify-center gap-6">
+        <button class="absolute top-10 right-10" onclick="toggleMenu()"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <a href="index.html" class="text-3xl font-black italic">HOME</a>
+        <a href="coty.html" class="text-3xl font-black italic text-[#ff3c00]">COTY</a>
+        <a href="announcement.html" class="text-3xl font-black italic">NEWS</a>
+        <a href="donate.html" class="text-3xl font-black italic">DONATE</a>
+    </div>
+
+    <!-- COTY Header -->
+    <section class="pt-48 pb-20 text-center">
+        <div class="hero-container">
+            <h4 class="text-[#ff3c00] font-bold tracking-[0.6em] uppercase text-[9px] mb-6">Calendar of the Year</h4>
+            <h1 class="pattern-text text-6xl md:text-8xl font-extrabold leading-none mb-6">COTY <span class="italic font-light">2026.</span></h1>
+            <p class="text-white/30 text-xs font-bold tracking-[0.3em] uppercase">Plan your year around the fire.</p>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="relative pb-40">
+        <div class="hero-container relative">
+            <div class="timeline-line"></div>
+
+            <!-- JANUARY -->
+            <div class="event-card mb-20 flex flex-col md:flex-row items-center justify-between w-full">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="event-dot"></div>
+                <div class="w-full md:w-5/12 ml-10 md:ml-0">
+                    <div class="glass-ui p-8 border-l-4 border-[#ff3c00]">
+                        <span class="text-[#ff3c00] font-black text-xs tracking-widest uppercase">JANUARY</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4 tracking-tighter uppercase">Consecration Month</h3>
+                        <p class="text-sm text-white/40 leading-relaxed italic">Setting the altar for the new year through fasting and prayer.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEBRUARY -->
+            <div class="event-card mb-20 flex flex-col md:flex-row-reverse items-center justify-between w-full">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="event-dot"></div>
+                <div class="w-full md:w-5/12 ml-10 md:ml-0">
+                    <div class="glass-ui p-8 border-r-4 border-r-pink-500/50">
+                        <span class="text-pink-500 font-black text-xs tracking-widest uppercase">FEBRUARY</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4 tracking-tighter uppercase">Love Feast</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Celebrating the bond of the spirit and the love of Christ within the embassy family.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MARCH -->
+            <div class="event-card mb-20 flex flex-col md:flex-row items-center justify-between w-full">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="event-dot"></div>
+                <div class="w-full md:w-5/12 ml-10 md:ml-0">
+                    <div class="glass-ui p-8 border-l-4 border-purple-500/50">
+                        <span class="text-purple-400 font-black text-xs tracking-widest uppercase">MARCH</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4 tracking-tighter uppercase">Women Convention</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Raising virtuous women of fire. A gathering of daughters of Zion.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- APRIL -->
+            <div class="event-card mb-20 flex flex-col md:flex-row-reverse items-center justify-between w-full">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="event-dot"></div>
+                <div class="w-full md:w-5/12 ml-10 md:ml-0">
+                    <div class="glass-ui p-8 border-r-4 border-yellow-500/50">
+                        <span class="text-yellow-500 font-black text-xs tracking-widest uppercase">APRIL</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4 tracking-tighter uppercase">Easter Service</h3>
+                        <p class="text-sm text-white/40 leading-relaxed uppercase tracking-widest font-bold">The Resurrection Life Encounter.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAY -->
+            <div class="event-card mb-20 flex flex-col md:flex-row items-center justify-between w-full">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="event-dot"></div>
+                <div class="w-full md:w-5/12 ml-10 md:ml-0">
+                    <div class="glass-ui p-8 border-l-4 border-blue-400/50">
+                        <span class="text-blue-400 font-black text-xs tracking-widest uppercase">MAY</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4 tracking-tighter uppercase">Children Convention</h3>
+                        <p class="text-sm text-white/40 leading-relaxed">Securing the next generation for the Kingdom.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- JUNE -->
+            <div class="event-card mb-40 flex flex-col md:flex-row-reverse items-center justify-between w-full">
+                <div class="hidden md:block w-5/12"></div>
+                <div class="event-dot"></div>
+                <div class="w-full md:w-5/12 ml-10 md:ml-0">
+                    <div class="glass-ui p-8 border-r-4 border-emerald-500/50">
+                        <span class="text-emerald-500 font-black text-xs tracking-widest uppercase">JUNE</span>
+                        <h3 class="text-2xl font-bold mt-2 mb-4 tracking-tighter uppercase">Men Convention</h3>
+                        <p class="text-sm text-white/40 leading-relaxed uppercase tracking-widest font-bold">The Gathering of Priests.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DECEMBER (The Grand Finale) -->
+            <div class="event-card flex flex-col items-center w-full">
+                <div class="event-dot !left-1/2 -translate-x-1/2 !-top-10 scale-150"></div>
+                <div class="w-full max-w-2xl">
+                    <div class="glass-ui p-12 text-center border-t-4 border-[#ff3c00] relative overflow-hidden group">
+                        <div class="absolute inset-0 bg-[#ff3c00]/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <span class="text-[#ff3c00] font-black text-sm tracking-[0.5em] uppercase">DECEMBER</span>
+                        <h2 class="text-4xl md:text-6xl font-black mt-4 mb-6 tracking-tighter uppercase">Annual <br> Convention</h2>
+                        <p class="text-white/50 text-base leading-relaxed mb-8 italic">The ultimate convergence of the Remnant Fire Global Embassy. An overflow of power, word, and fire.</p>
+                        <div class="flex justify-center gap-4">
+                            <span class="px-4 py-2 bg-white/5 rounded-lg text-[10px] font-bold tracking-widest uppercase">Save the Date</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-10 border-t border-white/5 bg-black text-center">
+        <div class="hero-container">
+            <p class="text-[9px] font-bold text-white/10 tracking-[0.5em] uppercase">&copy; 2026 REMNANT FIRE EMBASSY INT'L</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+    </script>
+</body>
+</html>

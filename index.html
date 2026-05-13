@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Remnant Fire Embassy | Ultra-Modern</title>
+    
+    <!-- Core Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/typewriter-effect@latest/dist/core.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@1,900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --accent: #ff3c00;
+            --bg: #060606;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg); 
+            color: #fff; 
+            overflow-x: hidden;
+        }
+
+        /* Hero Text Pattern & Gradient */
+        .pattern-text {
+            background: linear-gradient(45deg, #fff 30%, #ff3c00 50%, #fff 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+            letter-spacing: -0.02em;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        /* Sophisticated Glass */
+        .glass-ui {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+        }
+
+        /* Smaller, Classy Buttons */
+        .btn-sm {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            border-radius: 0.75rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 10px 20px -10px var(--accent);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .btn-sm:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .wa-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 1.5rem;
+            z-index: 1000;
+            background: #25D366;
+            width: 55px;
+            height: 55px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Wrapping & Layout */
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .nav-scrolled {
+            padding: 1rem 1.5rem !important;
+            background: rgba(6, 6, 6, 0.8) !important;
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Nav -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[100] transition-all duration-500 py-8">
+        <div class="hero-container flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <div class="w-8 h-8 relative flex items-center justify-center">
+                    <img src="logo.jpg" alt="" class="absolute inset-0 object-contain" style="border-radius: 20px;"> <!-- LOGO SRC -->
+                    <i data-lucide="flame" class="text-[#ff3c00] w-6 h-6"></i>
+                </div>
+                <span class="font-extrabold text-sm tracking-widest uppercase">Remnant Fire</span>
+            </a>
+
+            <div class="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <a href="index.html" class="text-white">Home</a>
+                <a href="sermons.html" class="text-white/50 hover:text-white transition">Sermons</a>
+                <a href="announcement.html" class="text-white/50 hover:text-white transition">News</a>
+                <a href="coty.html" class="text-white/50 hover:text-white transition">COTY</a>
+                <a href="contact.html" class="text-white/50 hover:text-white transition">Contact</a>
+                <a href="donate.html" class="btn-sm btn-primary">Donate</a>
+            </div>
+
+            <button class="lg:hidden" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-[#060606] z-[200] hidden flex-col items-center justify-center gap-6">
+        <button class="absolute top-10 right-10" onclick="toggleMenu()"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <a href="index.html" class="text-3xl font-black italic">HOME</a>
+        <a href="sermons.html" class="text-3xl font-black italic">SERMONS</a>
+        <a href="announcement.html" class="text-3xl font-black italic">NEWS</a>
+        <a href="coty.html" class="text-3xl font-black italic">COTY</a>
+        <a href="donate.html" class="text-3xl font-black italic text-[#ff3c00]">DONATE</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
+        <div class="hero-container w-full relative z-10">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-[#ff3c00] animate-ping"></span>
+                    <span class="text-[9px] font-bold tracking-[0.3em] uppercase opacity-60">Nduetong Oku — Uyo</span>
+                </div>
+
+                <h1 class="pattern-text text-5xl md:text-7xl font-extrabold leading-[1.1] mb-8">
+                    Raising a <br> Generation <br> of <span class="italic font-light">Divine Fire.</span>
+                </h1>
+
+                <div class="glass-ui p-6 mb-10 border-l-4 border-l-[#ff3c00]">
+                    <p class="text-[9px] text-white/30 uppercase tracking-[0.4em] mb-3">Today's Prophetic Word</p>
+                    <div id="typewriter" class="text-base md:text-xl font-medium italic opacity-90 min-h-[50px]"></div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="contact.html" class="btn-sm btn-primary">Plan a Visit</a>
+                    <a href="sermons.html" class="btn-sm btn-secondary text-white/80">Watch Online</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Abstract Pattern Background -->
+        <div class="absolute right-[-5%] top-[20%] w-[500px] h-[500px] bg-[#ff3c00]/10 blur-[120px] rounded-full pointer-events-none"></div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="py-24">
+        <div class="hero-container">
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-ui p-8 group hover:bg-white/5 transition-all">
+                    <i data-lucide="sun" class="text-[#ff3c00] mb-6"></i>
+                    <h3 class="text-lg font-bold mb-2 uppercase tracking-tighter">Encounter Service</h3>
+                    <p class="text-xs text-white/40 mb-6 uppercase tracking-widest font-bold">Sundays — 8:00 AM</p>
+                    <a href="contact.html" class="text-[10px] font-bold text-[#ff3c00] border-b border-[#ff3c00] pb-1">GET DIRECTIONS</a>
+                </div>
+                <div class="glass-ui p-8 group hover:bg-white/5 transition-all border-[#ff3c00]/20">
+                    <i data-lucide="zap" class="text-[#ff3c00] mb-6"></i>
+                    <h3 class="text-lg font-bold mb-2 uppercase tracking-tighter">Mid-Week Fire</h3>
+                    <p class="text-xs text-white/40 mb-6 uppercase tracking-widest font-bold">Thursdays — 5:00 PM</p>
+                    <a href="sermons.html" class="text-[10px] font-bold text-[#ff3c00] border-b border-[#ff3c00] pb-1">WATCH PREVIOUS</a>
+                </div>
+                <div class="glass-ui p-8 group hover:bg-white/5 transition-all">
+                    <i data-lucide="home" class="text-[#ff3c00] mb-6"></i>
+                    <h3 class="text-lg font-bold mb-2 uppercase tracking-tighter">Home Cell</h3>
+                    <p class="text-xs text-white/40 mb-6 uppercase tracking-widest font-bold">Mondays — 5:00 PM</p>
+                    <a href="contact.html" class="text-[10px] font-bold text-[#ff3c00] border-b border-[#ff3c00] pb-1">JOIN A CELL</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Mind-Blowing Sermon Highlights -->
+    <section id="sermon-highlights" class="py-24 relative overflow-hidden">
+        <div class="hero-container relative z-10">
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+                <div class="max-w-xl">
+                    <h4 class="text-[#ff3c00] font-bold tracking-[0.4em] uppercase text-[9px] mb-4">The Apostolic Archive</h4>
+                    <h2 class="text-4xl md:text-5xl font-black tracking-tighter uppercase leading-none">
+                        Recent <span class="italic font-light">Exploits</span> <br> in the Word
+                    </h2>
+                </div>
+                <a href="sermons.html" class="btn-sm btn-secondary flex items-center gap-2 group">
+                    View Full Archive 
+                    <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <!-- Highlights Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Highlight Card 1 -->
+                <div class="glass-ui overflow-hidden group cursor-pointer border-white/5 hover:border-[#ff3c00]/30 transition-all duration-500">
+                    <div class="relative h-56 bg-white/5 flex items-center justify-center overflow-hidden">
+                        <!-- Sermon Thumbnail Placeholder -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#060606] to-transparent z-10"></div>
+                        <i data-lucide="play-circle" class="w-12 h-12 text-white/20 group-hover:text-[#ff3c00] group-hover:scale-110 transition-all z-20"></i>
+                        <img src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&q=80" alt="Sermon" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity">
+                    </div>
+                    <div class="p-8">
+                        <span class="text-[9px] font-bold text-[#ff3c00] tracking-[0.2em] uppercase">Prophetic Series</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4 group-hover:text-[#ff3c00] transition-colors leading-tight">The Mystery of the Burning Bush</h3>
+                        <p class="text-xs text-white/40 leading-relaxed line-clamp-2 italic mb-6">"God doesn't just want to visit you; He wants to make you His habitation."</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-[#ff3c00]/10 flex items-center justify-center">
+                                <i data-lucide="mic-2" class="w-4 h-4 text-[#ff3c00]"></i>
+                            </div>
+                            <span class="text-[10px] font-bold tracking-widest text-white/60">PST. WISDOM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Card 2 -->
+                <div class="glass-ui overflow-hidden group cursor-pointer border-white/5 hover:border-[#ff3c00]/30 transition-all duration-500">
+                    <div class="relative h-56 bg-white/5 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#060606] to-transparent z-10"></div>
+                        <i data-lucide="play-circle" class="w-12 h-12 text-white/20 group-hover:text-[#ff3c00] group-hover:scale-110 transition-all z-20"></i>
+                        <img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?auto=format&fit=crop&q=80" alt="Sermon" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity">
+                    </div>
+                    <div class="p-8">
+                        <span class="text-[9px] font-bold text-[#ff3c00] tracking-[0.2em] uppercase">Miracle Encounters</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4 group-hover:text-[#ff3c00] transition-colors leading-tight">Dismantling Ancient Strongholds</h3>
+                        <p class="text-xs text-white/40 leading-relaxed line-clamp-2 italic mb-6">A deep dive into spiritual warfare and the legalities of the kingdom.</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-[#ff3c00]/10 flex items-center justify-center">
+                                <i data-lucide="mic-2" class="w-4 h-4 text-[#ff3c00]"></i>
+                            </div>
+                            <span class="text-[10px] font-bold tracking-widest text-white/60">PST. WISDOM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Highlight Card 3 (Mobile Hidden or Scrollable) -->
+                <div class="glass-ui overflow-hidden group cursor-pointer border-white/5 hover:border-[#ff3c00]/30 transition-all duration-500 md:hidden lg:block">
+                    <div class="relative h-56 bg-white/5 flex items-center justify-center overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#060606] to-transparent z-10"></div>
+                        <i data-lucide="play-circle" class="w-12 h-12 text-white/20 group-hover:text-[#ff3c00] group-hover:scale-110 transition-all z-20"></i>
+                        <img src="https://images.unsplash.com/photo-1544427920-c49ccfb85579?auto=format&fit=crop&q=80" alt="Sermon" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-opacity">
+                    </div>
+                    <div class="p-8">
+                        <span class="text-[9px] font-bold text-[#ff3c00] tracking-[0.2em] uppercase">Faith Building</span>
+                        <h3 class="text-xl font-bold mt-2 mb-4 group-hover:text-[#ff3c00] transition-colors leading-tight">Walking Upon Your High Places</h3>
+                        <p class="text-xs text-white/40 leading-relaxed line-clamp-2 italic mb-6">Learn how to activate the covenant of distinction in 2026.</p>
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-full bg-[#ff3c00]/10 flex items-center justify-center">
+                                <i data-lucide="mic-2" class="w-4 h-4 text-[#ff3c00]"></i>
+                            </div>
+                            <span class="text-[10px] font-bold tracking-widest text-white/60">PST. WISDOM</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pt-20 pb-10 border-t border-white/5 bg-black">
+        <div class="hero-container">
+            <div class="grid md:grid-cols-4 gap-12 mb-20">
+                <div class="col-span-2">
+                    <h2 class="text-2xl font-black italic uppercase mb-6">Remnant <span class="text-[#ff3c00]">Fire</span></h2>
+                    <p class="text-sm text-white/40 max-w-sm leading-relaxed mb-8">Uyocity Polytechnic, Nduetong Oku, Uyo. <br> Igniting the fire of the Holy Ghost across the world.</p>
+                    <div class="flex gap-4">
+                        <a href="https://youtube.com/@wisdomfire-6times?si=MLcXPrRCNaN_N9lm" class="w-10 h-10 glass-ui rounded-full flex items-center justify-center hover:bg-[#ff3c00] transition-colors">
+                            <i data-lucide="youtube" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass-ui rounded-full flex items-center justify-center hover:bg-[#ff3c00] transition-colors">
+                            <i data-lucide="facebook" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass-ui rounded-full flex items-center justify-center hover:bg-[#ff3c00] transition-colors">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold tracking-[0.3em] uppercase text-white/20 mb-8">Explore</h4>
+                    <ul class="space-y-4 text-xs font-semibold">
+                        <li><a href="sermons.html" class="hover:text-[#ff3c00]">SERMONS</a></li>
+                        <li><a href="donate.html" class="hover:text-[#ff3c00]">GIVING</a></li>
+                        <li><a href="announcement.html" class="hover:text-[#ff3c00]">ANNOUNCEMENT</a></li>
+                        <li><a href="coty.html" class="hover:text-[#ff3c00]">COTY 2026</a></li>
+                        <li><a href="gallery.html" class="hover:text-[#ff3c00]">GALLERY</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-[10px] font-bold tracking-[0.3em] uppercase text-white/20 mb-8">Connect</h4>
+                    <ul class="space-y-4 text-xs font-semibold">
+                        <li><a href="contact.html" class="hover:text-[#ff3c00]">CONTACT</a></li>
+                        <li><a href="contact.html" class="hover:text-[#ff3c00]">PRAYER REQUEST</a></li>
+                        <li><a href="contact.html" class="hover:text-[#ff3c00]">LOCATION</a></li>
+                    </ul>
+                </div>
+            </div>
+            <p class="text-center text-[9px] font-bold text-white/10 tracking-[0.5em]">&copy; 2026 REMNANT FIRE EMBASSY INT'L</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/2349060673993" target="_blank" class="wa-float">
+        <i data-lucide="message-circle" class="text-white w-7 h-7"></i>
+    </a>
+    
+    
+
+    <script>
+        lucide.createIcons();
+
+        // Nav Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) nav.classList.add('nav-scrolled');
+            else nav.classList.remove('nav-scrolled');
+        });
+
+        // Typewriter Engine
+        new Typewriter('#typewriter', {
+            strings: [
+                "I am a carrier of God's Fire!",
+                "Divine favor is my birthright.",
+                "Today, I walk in supernatural speed.",
+                "I am the light that cannot be hidden.",
+                "No weapon formed against me shall prosper.",
+                "I receive fresh oil for global exploits.",
+                "I am the head and not the tail.",
+                "The fire on my altar will never go out.",
+                "Everything I touch is blessed today.",
+                "I change atmospheres everywhere I go."
+            ],
+            autoStart: true,
+            loop: true,
+            delay: 40,
+            deleteSpeed: 20
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Give | Remnant Fire Embassy</title>
+    
+    <!-- Core Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --accent: #ff3c00; --bg: #060606; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: #fff; overflow-x: hidden; }
+        
+        /* Fixed Nav Glow */
+        #navbar {
+            background: rgba(6, 6, 6, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pattern-text {
+            background: linear-gradient(45deg, #fff 30%, #ff3c00 50%, #fff 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .glass-ui {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+        }
+
+        .copy-box:hover { background: rgba(255, 60, 0, 0.05); border-color: var(--accent); }
+        .copy-box:active { transform: scale(0.96); }
+        
+        .btn-sm {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            border-radius: 0.75rem;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary { background: var(--accent); color: white; }
+        
+        .hero-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+        #copy-toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--accent);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 12px;
+            z-index: 2000;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Notification Toast -->
+    <div id="copy-toast">ACCOUNT COPIED TO CLIPBOARD</div>
+
+    <!-- Updated Navigation (Visible & High Z-Index) -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] py-6 transition-all duration-300">
+        <div class="hero-container flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.jpg" class="w-10 h-10 object-cover rounded-full" alt="Logo">
+                <span class="font-extrabold text-sm tracking-widest uppercase">Remnant Fire</span>
+            </a>
+            
+            <!-- Visible Nav Links -->
+            <div class="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <a href="index.html" class="text-white/60 hover:text-white transition">Home</a>
+                <a href="sermons.html" class="text-white/60 hover:text-white transition">Sermons</a>
+                <a href="announcement.html" class="text-white/60 hover:text-white transition">News</a>
+                <a href="coty.html" class="text-white/60 hover:text-white transition">COTY</a>
+                <a href="donate.html" class="text-white border-b-2 border-[#ff3c00] pb-1">Donate</a>
+            </div>
+
+            <button class="lg:hidden text-white" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-[#060606] z-[2000] hidden flex-col items-center justify-center gap-8">
+        <button class="absolute top-10 right-10" onclick="toggleMenu()"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <a href="index.html" class="text-3xl font-black italic">HOME</a>
+        <a href="sermons.html" class="text-3xl font-black italic">SERMONS</a>
+        <a href="announcement.html" class="text-3xl font-black italic">NEWS</a>
+        <a href="coty.html" class="text-3xl font-black italic">COTY</a>
+        <a href="donate.html" class="text-3xl font-black italic text-[#ff3c00]">DONATE</a>
+    </div>
+
+    <!-- Giving Header -->
+    <section class="pt-48 pb-16 text-center relative z-10">
+        <div class="hero-container">
+            <h4 class="text-[#ff3c00] font-bold tracking-[0.6em] uppercase text-[9px] mb-6">Generosity</h4>
+            <h1 class="pattern-text text-5xl md:text-7xl font-extrabold leading-none mb-6 italic">Support the <br> Commission.</h1>
+            <p class="text-white/40 text-xs md:text-sm max-w-lg mx-auto leading-relaxed">
+                Your seeds empower us to take the gospel to the ends of the earth. Every gift helps ignite a fire that never goes out.
+            </p>
+        </div>
+    </section>
+
+    <!-- Giving Portal -->
+    <section class="pb-32 relative z-10">
+        <div class="hero-container">
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                
+                <!-- Bank Transfer Card -->
+                <div class="glass-ui p-10 border-[#ff3c00]/20">
+                    <div class="w-12 h-12 bg-[#ff3c00]/10 rounded-2xl flex items-center justify-center mb-8">
+                        <i data-lucide="landmark" class="text-[#ff3c00] w-6 h-6"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold uppercase tracking-tighter mb-2">Direct Transfer</h2>
+                    <p class="text-xs text-white/30 uppercase tracking-widest font-bold mb-8">Secure Bank Details</p>
+                    
+                    <div class="space-y-4">
+                        <!-- Click to Copy Account Number -->
+                        <div class="copy-box cursor-pointer transition-all p-5 rounded-2xl bg-white/5 border border-white/5" onclick="copyValue('6160043935')">
+                            <label class="text-[9px] font-black text-[#ff3c00] uppercase tracking-widest mb-2 block">Account Number (Click to Copy)</label>
+                            <div class="flex justify-between items-center">
+                                <span class="text-2xl font-bold tracking-widest">6160043935</span>
+                                <i data-lucide="copy" class="w-5 h-5 text-white/20"></i>
+                            </div>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/5">
+                            <label class="text-[9px] font-black text-white/30 uppercase tracking-widest mb-1 block">Bank Name</label>
+                            <span class="text-lg font-bold">Moniepoint MFB</span>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-white/5 border border-white/5">
+                            <label class="text-[9px] font-black text-white/30 uppercase tracking-widest mb-1 block">Account Name</label>
+                            <span class="text-sm font-bold leading-tight block">Remnant Fire Embassy International Church</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Paystack/Online Card -->
+                <div class="glass-ui p-10 bg-white/[0.04] flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-2xl flex items-center justify-center mb-8">
+                            <i data-lucide="credit-card" class="text-blue-400 w-6 h-6"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold uppercase tracking-tighter mb-2">Pay Online</h2>
+                        <p class="text-xs text-white/30 uppercase tracking-widest font-bold mb-6">Card & USSD</p>
+                        <p class="text-sm text-white/50 leading-relaxed italic mb-10">
+                            Give your tithes, offerings, or seeds instantly via Paystack's secure gateway.
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <button class="btn-sm btn-primary w-full py-5 group mb-6">
+                            Open Paystack Portal
+                            <i data-lucide="external-link" class="w-4 h-4 opacity-50 group-hover:opacity-100 transition"></i>
+                        </button>
+                        <div class="flex justify-center gap-6 grayscale opacity-30">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            <span class="text-[9px] font-bold uppercase tracking-widest pt-1">Secure Transaction</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black border-t border-white/5 text-center">
+        <div class="hero-container">
+            <p class="text-[9px] font-bold text-white/10 tracking-[0.5em] uppercase">&copy; 2026 REMNANT FIRE EMBASSY INT'L</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+
+        function copyValue(text) {
+            navigator.clipboard.writeText(text);
+            const toast = document.getElementById('copy-toast');
+            toast.style.transform = 'translateX(-50%) translateY(0)';
+            
+            setTimeout(() => {
+                toast.style.transform = 'translateX(-50%) translateY(100px)';
+            }, 2500);
+        }
+
+        // Nav visibility on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if(window.scrollY > 50) {
+                nav.style.padding = '1rem 0';
+                nav.style.background = 'rgba(6, 6, 6, 0.95)';
+            } else {
+                nav.style.padding = '1.5rem 0';
+                nav.style.background = 'rgba(6, 6, 6, 0.8)';
+            }
+        });
+    </script>
+</body>
+</html>

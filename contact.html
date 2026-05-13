@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Contact | Remnant Fire Embassy</title>
+    
+    <!-- Core Engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --accent: #ff3c00; --bg: #060606; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: #fff; overflow-x: hidden; }
+        
+        #navbar {
+            background: rgba(6, 6, 6, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .pattern-text {
+            background: linear-gradient(45deg, #fff 30%, #ff3c00 50%, #fff 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .glass-ui {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+        }
+
+        input, textarea {
+            background: rgba(255, 255, 255, 0.03) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: white !important;
+            transition: all 0.3s ease;
+        }
+        input:focus, textarea:focus {
+            border-color: var(--accent) !important;
+            outline: none;
+            background: rgba(255, 60, 0, 0.05) !important;
+        }
+
+        .btn-primary { background: var(--accent); color: white; transition: transform 0.2s ease; }
+        .btn-primary:active { transform: scale(0.95); }
+        
+        .hero-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+        .map-container {
+            filter: grayscale(1) invert(1) opacity(0.7);
+            border-radius: 1.5rem;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] py-6 transition-all duration-300">
+        <div class="hero-container flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.jpg" class="w-10 h-10 object-cover rounded-full" alt="Logo">
+                <span class="font-extrabold text-sm tracking-widest uppercase">Remnant Fire</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <a href="index.html" class="text-white/60 hover:text-white transition">Home</a>
+                <a href="sermons.html" class="text-white/60 hover:text-white transition">Sermons</a>
+                <a href="announcement.html" class="text-white/60 hover:text-white transition">News</a>
+                <a href="coty.html" class="text-white/60 hover:text-white transition">COTY</a>
+                <a href="contact.html" class="text-white border-b-2 border-[#ff3c00] pb-1">Contact</a>
+                <a href="donate.html" class="btn-sm px-4 py-2 bg-[#ff3c00] rounded-lg">Donate</a>
+            </div>
+            <button class="lg:hidden text-white" onclick="toggleMenu()"><i data-lucide="menu"></i></button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="fixed inset-0 bg-[#060606] z-[2000] hidden flex-col items-center justify-center gap-8">
+        <button class="absolute top-10 right-10" onclick="toggleMenu()"><i data-lucide="x" class="w-10 h-10"></i></button>
+        <a href="index.html" class="text-3xl font-black italic">HOME</a>
+        <a href="contact.html" class="text-3xl font-black italic text-[#ff3c00]">CONTACT</a>
+        <a href="donate.html" class="text-3xl font-black italic">DONATE</a>
+    </div>
+
+    <!-- Contact Header -->
+    <section class="pt-48 pb-16 text-center">
+        <div class="hero-container">
+            <h4 class="text-[#ff3c00] font-bold tracking-[0.6em] uppercase text-[9px] mb-6">Get in Touch</h4>
+            <h1 class="pattern-text text-5xl md:text-7xl font-extrabold leading-none mb-6 italic">We are here <br> for you.</h1>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="pb-32">
+        <div class="hero-container grid lg:grid-cols-2 gap-12">
+            
+            <!-- Contact Form -->
+            <div class="glass-ui p-8 md:p-12">
+                <form action="https://api.web3forms.com/submit" method="POST" id="contactForm">
+                    
+                    <!-- !!! ACCESS KEY SPACE BELOW !!! -->
+                    <input type="hidden" name="access_key" value="PASTE-YOUR-WEB3FORMS-KEY-HERE">
+                    <!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2 block">Full Name</label>
+                            <input type="text" name="name" required class="w-full p-4 rounded-xl text-sm" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2 block">Email Address</label>
+                            <input type="email" name="email" required class="w-full p-4 rounded-xl text-sm" placeholder="john@example.com">
+                        </div>
+                    </div>
+
+                    <div class="mb-6">
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2 block">Message Subject</label>
+                        <input type="text" name="subject" required class="w-full p-4 rounded-xl text-sm" placeholder="Prayer Request / Inquiry">
+                    </div>
+
+                    <div class="mb-8">
+                        <label class="text-[10px] font-bold uppercase tracking-widest text-white/40 mb-2 block">Your Message</label>
+                        <textarea name="message" rows="5" required class="w-full p-4 rounded-xl text-sm" placeholder="How can we help you?"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary w-full py-5 rounded-xl font-bold uppercase tracking-widest text-sm flex items-center justify-center gap-3">
+                        Send Message <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Sidebar Info -->
+            <div class="space-y-8">
+                <!-- Location & Map -->
+                <div class="glass-ui p-8">
+                    <h3 class="text-xl font-bold uppercase tracking-tighter mb-4 flex items-center gap-3">
+                        <i data-lucide="map-pin" class="text-[#ff3c00] w-5 h-5"></i> Visit Us
+                    </h3>
+                    
+                    <!-- !!! MAP LINK SPACE BELOW !!! -->
+                    <div class="map-container h-48 mb-6 bg-white/5 flex items-center justify-center">
+                        <!-- Replace the <iframe> below with your copied Google Maps Embed Link -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127163.535927546!2d6.920556272304892!3d4.811195610813955!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1069ce5a1aa5035f%3A0xf635607062400e95!2sPort%20Harcourt!5e0!3m2!1sen!2sng!4v1715620000000!5m2!1sen!2sng" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                    <!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!! -->
+
+                    <p class="text-sm text-white/50 leading-relaxed italic">
+                        Headquarters: Port Harcourt, Rivers State, Nigeria.
+                    </p>
+                </div>
+
+                <!-- WhatsApp Link -->
+                <div class="glass-ui p-8 border-l-4 border-green-500/50">
+                    <h3 class="text-xl font-bold uppercase tracking-tighter mb-4 flex items-center gap-3 text-green-400">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> WhatsApp Group
+                    </h3>
+                    <p class="text-sm text-white/50 mb-6 leading-relaxed">
+                        Join our digital fellowship community to receive daily fire, updates, and connect with other believers.
+                    </p>
+                    <a href="PASTE-WHATSAPP-LINK-HERE" target="_blank" class="flex items-center justify-between p-4 bg-green-500/10 rounded-xl group hover:bg-green-500/20 transition-all">
+                        <span class="text-xs font-black uppercase tracking-widest text-green-500">Join Community</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-green-500 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-black border-t border-white/5 text-center">
+        <div class="hero-container">
+            <p class="text-[9px] font-bold text-white/10 tracking-[0.5em] uppercase">&copy; 2026 REMNANT FIRE EMBASSY INT'L</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+    </script>
+</body>
+</html>

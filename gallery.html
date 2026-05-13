@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Advanced Gallery | Remnant Fire Embassy</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root { --accent: #ff3c00; --bg: #060606; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: var(--bg); color: #fff; overflow-x: hidden; }
+        
+        #navbar { background: rgba(6, 6, 6, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.05); }
+
+        .pattern-text {
+            background: linear-gradient(45deg, #fff 30%, #ff3c00 50%, #fff 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 5s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 1rem;
+            cursor: pointer;
+            background: #111;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: brightness(0.7);
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); filter: brightness(1); }
+
+        /* Lightbox */
+        #lightbox {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(15px); z-index: 3000;
+            display: none; align-items: center; justify-content: center;
+        }
+        #lightbox.active { display: flex; }
+        #lightbox-img { max-width: 90%; max-height: 80vh; border-radius: 1rem; }
+
+        .hero-container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* Custom Load More Style */
+        #load-more-btn {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 60, 0, 0.3);
+        }
+        #load-more-btn:hover {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 0 20px rgba(255, 60, 0, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lightbox Pop-up -->
+    <div id="lightbox" onclick="this.classList.remove('active')">
+        <div class="text-center w-full px-6">
+            <img id="lightbox-img" src="logo.jpg" class="mx-auto">
+            <p id="lightbox-caption" class="mt-6 text-[#ff3c00] font-bold tracking-[0.4em] uppercase text-[10px]"></p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] py-6">
+        <div class="hero-container flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.jpg" class="w-10 h-10 object-cover rounded-full" alt="Logo">
+                <span class="font-extrabold text-sm tracking-widest uppercase">Remnant Fire</span>
+            </a>
+            <div class="hidden lg:flex items-center gap-8 text-[10px] font-bold tracking-[0.2em] uppercase">
+                <a href="index.html" class="text-white/60 hover:text-white">Home</a>
+                <a href="gallery.html" class="text-white border-b-2 border-[#ff3c00] pb-1">Gallery</a>
+                <a href="donate.html" class="btn-sm px-4 py-2 bg-[#ff3c00] rounded-lg">Donate</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="pt-48 pb-12 text-center">
+        <div class="hero-container">
+            <h4 class="text-[#ff3c00] font-bold tracking-[0.6em] uppercase text-[9px] mb-6">Visual Archive</h4>
+            <h1 class="pattern-text text-5xl md:text-7xl font-extrabold italic">Moments in Fire.</h1>
+        </div>
+    </section>
+
+    <!-- Photo Grid -->
+    <section class="pb-32">
+        <div class="hero-container">
+            <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                
+                <!-- VISIBLE IMAGES (Batch 1) -->
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1515162305285-0293e4767cc2?q=80&w=800" data-caption="Sunday Service">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=800" data-caption="Worship Atmosphere">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f30312248fd?q=80&w=800" data-caption="Prayer Session">
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=800" data-caption="Youth Gathering">
+                </div>
+
+                <!-- HIDDEN IMAGES (Batch 2 - Hidden by default) -->
+                <div class="gallery-item hidden" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1478147427282-58a87a120781?q=80&w=800" data-caption="Deep Word">
+                </div>
+                <div class="gallery-item hidden" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800" data-caption="Praise Team">
+                </div>
+                <div class="gallery-item hidden" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?q=80&w=800" data-caption="Outreach">
+                </div>
+                <div class="gallery-item hidden" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1504052434569-70ad5836ab65?q=80&w=800" data-caption="Healing Moment">
+                </div>
+
+                <!-- HIDDEN IMAGES (Batch 3) -->
+                <div class="gallery-item hidden" onclick="openLightbox(this)">
+                    <img src="https://plus.unsplash.com/premium_photo-1661284827302-302a64722510?q=80&w=800" data-caption="Convention Day 1">
+                </div>
+                <div class="gallery-item hidden" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=800" data-caption="Midnight Watch">
+                </div>
+            </div>
+
+            <!-- THE ONE BUTTON -->
+            <div class="text-center mt-16">
+                <button id="load-more-btn" onclick="loadMoreImages()" class="px-10 py-4 rounded-full text-[10px] font-black tracking-[0.4em] uppercase transition-all">
+                    Load More Moments
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        lucide.createIcons();
+
+        // 1. Lightbox Logic
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-caption').innerText = img.getAttribute('data-caption');
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        // 2. LOAD MORE LOGIC
+        function loadMoreImages() {
+            // Find all hidden gallery items
+            const hiddenItems = document.querySelectorAll('.gallery-item.hidden');
+            const batchSize = 4; // How many images to show per click
+            
+            for (let i = 0; i < batchSize; i++) {
+                if (hiddenItems[i]) {
+                    hiddenItems[i].classList.remove('hidden');
+                    // Add a little fade-in animation
+                    hiddenItems[i].style.opacity = '0';
+                    setTimeout(() => {
+                        hiddenItems[i].style.opacity = '1';
+                        hiddenItems[i].style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            }
+
+            // Hide the button if no more hidden images exist
+            if (document.querySelectorAll('.gallery-item.hidden').length === 0) {
+                document.getElementById('load-more-btn').style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
